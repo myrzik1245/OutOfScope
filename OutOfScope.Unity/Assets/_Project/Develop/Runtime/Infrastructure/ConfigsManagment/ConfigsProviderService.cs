@@ -26,15 +26,15 @@ namespace _Project.Develop.Runtime.Infrastructure.ConfigsManagment
             foreach (IConfigsLoader configsLoader in _loaders)
                 total += await configsLoader.CountAsync(cancellationToken);
 
-            int loaded = 0;
+            int current = 0;
             
-            progress?.Report(new CountProgress(loaded, total));
+            progress?.Report(new CountProgress(current, total));
 
             Action<Type, object> onLoad = (type, config) => {
                 AddConfig(type, config);
 
-                loaded++;
-                progress?.Report(new CountProgress(loaded, total));
+                current++;
+                progress?.Report(new CountProgress(current, total));
             };
             
             foreach (IConfigsLoader loader in _loaders)

@@ -10,6 +10,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.BoardFeature
 {
     public class BoardService : IBoardService, IDisposable
     {
+        private readonly IReadOnlyHoleContainer _readOnlyHolesContainer;
         private readonly Dictionary<int, IHole> _holesMap = new();
 
         private List<IDisposable> _subscriptions = new();
@@ -17,11 +18,19 @@ namespace _Project.Develop.Runtime.Gameplay.Features.BoardFeature
         private readonly ReactiveEvent _characterDied = new();
         private readonly ReactiveEvent _characterHided = new();
 
-        public BoardService(IHoleContainer holesContainer)
+        public BoardService(IReadOnlyHoleContainer readOnlyHolesContainer)
+        {
+            _readOnlyHolesContainer = readOnlyHolesContainer;
+        }
+
+        public IReadOnlyReactiveEvent EnemyHided => _characterHided;
+        public IReadOnlyReactiveEvent EnemyDied => _characterDied;
+
+        public void Initialize()
         {
             int i = 1;
             
-            foreach (IHole hole in holesContainer.Holes)
+            foreach (IHole hole in _readOnlyHolesContainer.Holes)
             {
                 _holesMap.Add(i, hole);
 
@@ -31,9 +40,6 @@ namespace _Project.Develop.Runtime.Gameplay.Features.BoardFeature
                 i++;
             }
         }
-
-        public IReadOnlyReactiveEvent EnemyHided => _characterHided;
-        public IReadOnlyReactiveEvent EnemyDied => _characterDied;
 
         public bool TryDamage(int index, int damage)
         {

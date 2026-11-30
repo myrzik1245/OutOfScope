@@ -23,3 +23,22 @@ MonoBehaviour:
   <CurrencyAmountByKill>k__BackingField: 10
   _characters:
   - {fileID: 11400000, guid: 2f297af0f827b0b419ae1146b334c5dc, type: 2}
+  _holes:
+  - <PrefabPath>k__BackingField: Gameplay/Holes/Hole
+    <Position>k__BackingField: {x: -1.25, y: 0, z: 1.25}
+  - <PrefabPath>k__BackingField: Gameplay/Holes/Hole
+    <Position>k__BackingField: {x: 0, y: 0, z: 1.25}
+  - <PrefabPath>k__BackingField: Gameplay/Holes/Hole
+    <Position>k__BackingField: {x: 1.25, y: 0, z: 1.25}
+  - <PrefabPath>k__BackingField: Gameplay/Holes/Hole
+    <Position>k__BackingField: {x: -1.25, y: 0, z: 0}
+  - <PrefabPath>k__BackingField: Gameplay/Holes/Hole
+    <Position>k__BackingField: {x: 0, y: 0, z: 0}
+  - <PrefabPath>k__BackingField: Gameplay/Holes/Hole
+    <Position>k__BackingField: {x: 1.25, y: 0, z: 0}
+  - <PrefabPath>k__BackingField: Gameplay/Holes/Hole
+    <Position>k__BackingField: {x: -1.25, y: 0, z: -1.25}
+  - <PrefabPath>k__BackingField: Gameplay/Holes/Hole
+    <Position>k__BackingField: {x: 0, y: 0, z: -1.25}
+  - <PrefabPath>k__BackingField: Gameplay/Holes/Hole
+    <Position>k__BackingField: {x: 1.25, y: 0, z: -1.25}

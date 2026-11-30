@@ -1,9 +1,12 @@
-﻿using System.Collections.Generic;
+using _Project.Develop.Runtime.Utils.Progress;
+using Cysharp.Threading.Tasks;
+using System;
+using System.Threading;
 
 namespace _Project.Develop.Runtime.Gameplay.Features.HoleFeature
 {
-    public interface IHoleContainer
+    public interface IHoleContainer : IReadOnlyHoleContainer
     {
-        public IEnumerable<IHole> Holes { get; }
+        UniTask CreateHolesAsync(CancellationToken cancellationToken, IProgress<CountProgress> progress = null);
     }
 }

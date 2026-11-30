@@ -35,6 +35,7 @@ namespace _Project.Develop.Runtime.Infrastructure.Flow
             catch(Exception)
             {
                 Debug.LogError($"[Flow] {flowName} failed at step {stepNumber}/{steps.Count} '{stepName}'");
+                throw;
             }
 
         }

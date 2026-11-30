@@ -5,6 +5,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.BoardFeature
 {
     public interface IBoardService : IReadOnlyBoardService
     {
+        void Initialize();
         bool TryDamage(int index, int damage);
         bool TryGetFreeHole(out IHole freeHole);
         bool CanSetupCharacter(IHole hole);

@@ -3,6 +3,7 @@ using _Project.Develop.Runtime.Infrastructure.AssetsManagment;
 using _Project.Develop.Runtime.Infrastructure.ConfigsManagment;
 using _Project.Develop.Runtime.Infrastructure.ConfigsManagment.Loaders;
 using _Project.Develop.Runtime.Infrastructure.CoroutineManagment;
+using _Project.Develop.Runtime.Infrastructure.Flow;
 using _Project.Develop.Runtime.Infrastructure.InputService.Keyboard;
 using _Project.Develop.Runtime.Infrastructure.ProcessManagment;
 using _Project.Develop.Runtime.Infrastructure.SceneManagment;
@@ -28,6 +29,7 @@ namespace _Project.Develop.Runtime.App.Root
             builder.Register<ProcessFactory>(Lifetime.Singleton);
             builder.Register<ConfigsProviderService>(Lifetime.Singleton);
             builder.Register<LevelsProgressionService>(Lifetime.Singleton);
+            builder.Register<FlowRunner>(Lifetime.Singleton);
             
             builder.Register<ISceneLoader, SceneLoader>(Lifetime.Singleton);
             builder.Register<IAssetsLoader, ResourcesAssetsLoader>(Lifetime.Singleton);

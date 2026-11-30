@@ -18,6 +18,11 @@ namespace _Project.Develop.Runtime.Infrastructure.ConfigsManagment.Loaders
             _configPaths = configPaths;
         }
 
+        public UniTask<int> CountAsync(CancellationToken cancellationToken)
+        {
+            return UniTask.FromResult(_configPaths.Count);
+        }
+
         public async UniTask LoadAsync(Action<Type, object> onLoad, CancellationToken cancellationToken)
         {
             List<UniTask> tasks = new();

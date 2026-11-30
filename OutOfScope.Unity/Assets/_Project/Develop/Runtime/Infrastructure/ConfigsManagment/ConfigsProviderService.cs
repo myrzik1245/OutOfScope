@@ -1,4 +1,5 @@
 ﻿using _Project.Develop.Runtime.Infrastructure.ConfigsManagment.Loaders;
+using _Project.Develop.Runtime.Utils.Progress;
 using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
@@ -16,13 +17,29 @@ namespace _Project.Develop.Runtime.Infrastructure.ConfigsManagment
             _loaders = loaders;
         }
 
-        public async UniTask Load(CancellationToken cancellationToken)
+        public async UniTask Load(CancellationToken cancellationToken, IProgress<CountProgress> progress = null)
         {
             List<UniTask> tasks = new();
+
+            int total = 0;
+
+            foreach (IConfigsLoader configsLoader in _loaders)
+                total += await configsLoader.CountAsync(cancellationToken);
+
+            int loaded = 0;
+            
+            progress?.Report(new CountProgress(loaded, total));
+
+            Action<Type, object> onLoad = (type, config) => {
+                AddConfig(type, config);
+
+                loaded++;
+                progress?.Report(new CountProgress(loaded, total));
+            };
             
             foreach (IConfigsLoader loader in _loaders)
-                tasks.Add(loader.LoadAsync(AddConfig, cancellationToken));
-            
+                tasks.Add(loader.LoadAsync(onLoad, cancellationToken));
+
             await UniTask.WhenAll(tasks);
         }
 
@@ -30,10 +47,10 @@ namespace _Project.Develop.Runtime.Infrastructure.ConfigsManagment
         {
             if (_configs.TryGetValue(typeof(T), out object config) == false)
                 throw new InvalidOperationException($"Config {typeof(T)} doesn't exist");
-            
+
             return (T)config;
         }
-        
+
         private void AddConfig(Type type, object config)
         {
             if (_configs.TryAdd(type, config) == false)

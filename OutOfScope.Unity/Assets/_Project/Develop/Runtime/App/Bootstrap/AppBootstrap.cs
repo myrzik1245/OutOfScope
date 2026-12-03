@@ -1,5 +1,6 @@
 using _Project.Develop.Runtime.Infrastructure.Flow;
 using Cysharp.Threading.Tasks;
+using System;
 using System.Threading;
 using VContainer.Unity;
 
@@ -16,9 +17,15 @@ namespace _Project.Develop.Runtime.App.Bootstrap
             _appStartupSteps = appStartupSteps;
         }
 
-        public UniTask StartAsync(CancellationToken cancellationToken)
+        public async UniTask StartAsync(CancellationToken cancellationToken)
         {
-            return _flowRunner.RunAsync("App startup", _appStartupSteps.Build(), cancellationToken);
+            try
+            {
+                await _flowRunner.RunAsync("App startup", _appStartupSteps.Build(), cancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+            }
         }
     }
 }

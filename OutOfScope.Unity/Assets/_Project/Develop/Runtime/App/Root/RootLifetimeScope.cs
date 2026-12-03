@@ -5,6 +5,7 @@ using _Project.Develop.Runtime.Infrastructure.ConfigsManagment.Loaders;
 using _Project.Develop.Runtime.Infrastructure.CoroutineManagment;
 using _Project.Develop.Runtime.Infrastructure.Flow;
 using _Project.Develop.Runtime.Infrastructure.InputService.Keyboard;
+using _Project.Develop.Runtime.Infrastructure.PrefabsManagment;
 using _Project.Develop.Runtime.Infrastructure.ProcessManagment;
 using _Project.Develop.Runtime.Infrastructure.SceneManagment;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
@@ -33,6 +34,7 @@ namespace _Project.Develop.Runtime.App.Root
             
             builder.Register<ISceneLoader, SceneLoader>(Lifetime.Singleton);
             builder.Register<IAssetsLoader, ResourcesAssetsLoader>(Lifetime.Singleton);
+            builder.Register<IInstantiator, Instantiator>(Lifetime.Singleton);
             
             builder.Register<KeyboardInput>(Lifetime.Singleton).AsImplementedInterfaces();
             
@@ -50,7 +52,7 @@ namespace _Project.Develop.Runtime.App.Root
                 .WithParameter("configPaths", new Dictionary<Type, string>
                 {
                     { typeof(SceneNavigationConfig), "Configs/Core/SceneNavigationConfig" },
-                    { typeof(LevelsConfig), "Configs/Meta/LevelsConfig" },
+                    { typeof(LevelsConfig), "Configs/Meta/Levels/LevelsConfig" },
                     { typeof(WalletStartConfig), "Configs/Meta/WalletStartConfig" },
                 });
         }

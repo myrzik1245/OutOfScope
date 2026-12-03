@@ -1,4 +1,5 @@
 ﻿using _Project.Develop.Runtime.Gameplay.Features.CharactersFeature;
+using _Project.Develop.Runtime.Gameplay.Features.GenerationFeature;
 using _Project.Develop.Runtime.Gameplay.Features.HoleFeature;
 using _Project.Develop.Runtime.Meta.Features.WalletFeature;
 using System.Collections.Generic;
@@ -18,11 +19,10 @@ namespace _Project.Develop.Runtime.Meta.Features.LevelsFeature
         [field: SerializeField] public int ScoreToWin { get; private set; }
         [field: SerializeField] public CurrencyType CurrencyTypeByKill { get; private set; }
         [field: SerializeField] public int CurrencyAmountByKill { get; private set; }
+        [field: SerializeField] public HolesGenerationConfig GenerationConfig { get; private set; }
         [SerializeField] private List<CharacterConfig> _characters;
-        [SerializeField] private List<HoleConfigData> _holes;
         
         public IReadOnlyList<CharacterConfig> Characters => _characters;
-        public IReadOnlyList<HoleConfigData> Holes => _holes;
 
         private void OnValidate()
         {

@@ -1,4 +1,5 @@
 using _Project.Develop.Runtime.App.Gameplay;
+using _Project.Develop.Runtime.Gameplay.Features.GenerationFeature;
 using _Project.Develop.Runtime.Infrastructure.ConfigsManagment;
 using _Project.Develop.Runtime.Meta.Features.LevelsFeature;
 using _Project.Develop.Runtime.Utils.Progress;
@@ -13,38 +14,26 @@ namespace _Project.Develop.Runtime.Gameplay.Features.HoleFeature
     {
         private readonly ConfigsProviderService _configsProviderService;
         private readonly GameplayInputArgs _gameplayInputArgs;
-        private readonly IHolesFactory _holesFactory;
-        private readonly List<IHole> _holes = new();
+        private readonly GenerationFactory _generationFactory;
 
         public HolesContainer(
             ConfigsProviderService configsProviderService,
             GameplayInputArgs gameplayInputArgs,
-            IHolesFactory holesFactory)
+            GenerationFactory generationFactory)
         {
             _configsProviderService = configsProviderService;
             _gameplayInputArgs = gameplayInputArgs;
-            _holesFactory = holesFactory;
+            _generationFactory = generationFactory;
         }
 
         private LevelConfig LevelConfig => _configsProviderService.Get<LevelsConfig>().Levels[_gameplayInputArgs.LevelIndex];
-        public IEnumerable<IHole> Holes => _holes;
+        public IEnumerable<IHole> Holes { get; private set; }
 
         public async UniTask CreateHolesAsync(CancellationToken cancellationToken, IProgress<CountProgress> progress = null)
         {
-            _holes.Clear();
+            IHolesGeneration holesGeneration = _generationFactory.Create(LevelConfig.GenerationConfig);
 
-            List<UniTask<IHole>> tasks = new();
-
-            for (int i = 0; i < LevelConfig.Holes.Count; i++)
-                tasks.Add(CreateHoleAsync(LevelConfig.Holes[i], cancellationToken));
-
-            IHole[] holes = await UniTask.WhenAll(tasks);
-            _holes.AddRange(holes);
-        }
-
-        private UniTask<IHole> CreateHoleAsync(HoleConfigData holeConfigData, CancellationToken cancellationToken)
-        {
-            return _holesFactory.Create(holeConfigData.PrefabPath, holeConfigData.Position, cancellationToken);
+            Holes = await holesGeneration.GenerateHolesAsync(cancellationToken, progress);
         }
     }
 }

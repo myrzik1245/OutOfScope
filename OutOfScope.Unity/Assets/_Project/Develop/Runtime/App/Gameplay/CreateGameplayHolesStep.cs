@@ -1,5 +1,6 @@
 using _Project.Develop.Runtime.Gameplay.Features.HoleFeature;
 using _Project.Develop.Runtime.Infrastructure.Flow;
+using _Project.Develop.Runtime.Utils.Progress;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 
@@ -18,7 +19,7 @@ namespace _Project.Develop.Runtime.App.Gameplay
 
         public UniTask ExecuteAsync(CancellationToken cancellationToken)
         {
-            return _holeContainer.CreateHolesAsync(cancellationToken);
+            return _holeContainer.CreateHolesAsync(cancellationToken, new CountProgressLogger("Hole created"));
         }
     }
 }

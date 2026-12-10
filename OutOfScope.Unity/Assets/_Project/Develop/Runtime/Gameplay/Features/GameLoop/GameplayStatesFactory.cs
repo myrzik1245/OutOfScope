@@ -4,10 +4,12 @@ using _Project.Develop.Runtime.Gameplay.Features.GameLoop.States;
 using _Project.Develop.Runtime.Gameplay.Features.PlayerFeature;
 using _Project.Develop.Runtime.Gameplay.Features.ScoreFeature;
 using _Project.Develop.Runtime.Infrastructure.ConfigsManagment;
+using _Project.Develop.Runtime.Infrastructure.DataManagment.DataProviders;
 using _Project.Develop.Runtime.Infrastructure.InputService;
 using _Project.Develop.Runtime.Meta.Features.LevelsFeature;
 using _Project.Develop.Runtime.Meta.Features.LevelsProgressionFeature;
 using _Project.Develop.Runtime.Meta.Features.WalletFeature;
+using _Project.Develop.Runtime.Meta.SaveData;
 using _Project.Develop.Runtime.Utils.Conditions;
 
 namespace _Project.Develop.Runtime.Gameplay.Features.GameLoop
@@ -21,7 +23,8 @@ namespace _Project.Develop.Runtime.Gameplay.Features.GameLoop
         private readonly ScoreService _scoreService;
         private readonly ConfigsProviderService _configsProviderService;
         private readonly GameSession _gameSession;
-        private readonly Wallet _wallet;
+        private readonly PlayerWallet _playerWallet;
+        private readonly DataProvider<PlayerData> _playerDataProvider;
         private readonly LevelsProgressionService _levelsProgressionService;
 
         public GameplayStatesFactory(
@@ -32,7 +35,8 @@ namespace _Project.Develop.Runtime.Gameplay.Features.GameLoop
             ScoreService scoreService,
             ConfigsProviderService configsProviderService,
             GameSession gameSession,
-            Wallet wallet,
+            PlayerWallet playerWallet,
+            DataProvider<PlayerData> playerDataProvider,
             LevelsProgressionService levelsProgressionService)
         {
             _inputService = inputService;
@@ -42,7 +46,8 @@ namespace _Project.Develop.Runtime.Gameplay.Features.GameLoop
             _scoreService = scoreService;
             _configsProviderService = configsProviderService;
             _gameSession = gameSession;
-            _wallet = wallet;
+            _playerWallet = playerWallet;
+            _playerDataProvider = playerDataProvider;
             _levelsProgressionService = levelsProgressionService;
         }
 
@@ -61,7 +66,8 @@ namespace _Project.Develop.Runtime.Gameplay.Features.GameLoop
             WinState winState = new(
                 _inputService,
                 _sceneNavigation,
-                _wallet,
+                _playerWallet,
+                _playerDataProvider,
                 _gameSession,
                 _levelsProgressionService,
                 _gameplayInputArgs);

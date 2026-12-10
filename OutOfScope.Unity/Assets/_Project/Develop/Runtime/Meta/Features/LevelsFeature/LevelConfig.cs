@@ -1,6 +1,5 @@
 ﻿using _Project.Develop.Runtime.Gameplay.Features.CharactersFeature;
 using _Project.Develop.Runtime.Gameplay.Features.GenerationFeature;
-using _Project.Develop.Runtime.Gameplay.Features.HoleFeature;
 using _Project.Develop.Runtime.Meta.Features.WalletFeature;
 using System.Collections.Generic;
 using UnityEngine;

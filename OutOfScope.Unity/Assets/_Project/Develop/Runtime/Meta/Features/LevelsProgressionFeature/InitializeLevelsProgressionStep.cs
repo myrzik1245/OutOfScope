@@ -1,5 +1,4 @@
-using _Project.Develop.Runtime.Infrastructure.Flow;
-using _Project.Develop.Runtime.Meta.Features.LevelsProgressionFeature;
+﻿using _Project.Develop.Runtime.Infrastructure.Flow;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 
@@ -19,7 +18,6 @@ namespace _Project.Develop.Runtime.Meta.Features.LevelsProgressionFeature
         public UniTask ExecuteAsync(CancellationToken cancellationToken)
         {
             _levelsProgressionService.Initialize();
-            _levelsProgressionService.UnlockLevel(0);
 
             return UniTask.CompletedTask;
         }

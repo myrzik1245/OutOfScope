@@ -6,9 +6,9 @@ namespace _Project.Develop.Runtime.Meta.Features.WalletFeature
 {
     public class WalletLogger
     {
-        private readonly Wallet _wallet;
+        private readonly PlayerWallet _wallet;
 
-        public WalletLogger(Wallet wallet)
+        public WalletLogger(PlayerWallet wallet)
         {
             _wallet = wallet;
         }

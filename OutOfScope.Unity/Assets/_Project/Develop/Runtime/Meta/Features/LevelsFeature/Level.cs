@@ -2,6 +2,12 @@
 {
     public class Level : IReadOnlyLevel
     {
+        public Level(bool isCompleated, bool isUnlocked)
+        {
+            IsCompleated = isCompleated;
+            IsUnlocked = isUnlocked;
+        }
+
         public bool IsCompleated { get; private set; }
         public bool IsUnlocked { get; private set; }
 

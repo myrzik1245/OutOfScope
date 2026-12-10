@@ -24,7 +24,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.GameLoop
         private readonly IInputService _inputService;
         
         private readonly List<IDisposable> _subscriptions = new();
-        private readonly Wallet _sessionWallet = new();
+        private readonly SessionWallet _sessionWallet;
 
         public GameSession(
             IBoardService boardService,
@@ -33,7 +33,8 @@ namespace _Project.Develop.Runtime.Gameplay.Features.GameLoop
             ConfigsProviderService configsProviderService,
             GameplayInputArgs gameplayInputArgs,
             ScoreService scoreService,
-            IInputService inputService)
+            IInputService inputService,
+            SessionWallet sessionWallet)
         {
             _boardService = boardService;
             _playerService = playerService;
@@ -42,6 +43,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.GameLoop
             _gameplayInputArgs = gameplayInputArgs;
             _scoreService = scoreService;
             _inputService = inputService;
+            _sessionWallet = sessionWallet;
         }
 
         public IReadOnlyWallet SessionWallet => _sessionWallet;

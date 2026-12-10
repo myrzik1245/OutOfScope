@@ -2,7 +2,7 @@
 using _Project.Develop.Runtime.Infrastructure.Flow;
 using _Project.Develop.Runtime.App.Navigation;
 using _Project.Develop.Runtime.Meta.Features.LevelsProgressionFeature;
-using _Project.Develop.Runtime.Meta.Features.WalletFeature;
+using _Project.Develop.Runtime.Meta.SaveData;
 using VContainer;
 using VContainer.Unity;
 
@@ -17,8 +17,8 @@ namespace _Project.Develop.Runtime.App.Bootstrap
             builder.Register<FlowStepsFactory>(Lifetime.Singleton);
 
             builder.Register<LoadConfigsStep>(Lifetime.Transient);
-            builder.Register<InitializeWalletStep>(Lifetime.Transient);
             builder.Register<InitializeLevelsProgressionStep>(Lifetime.Transient);
+            builder.Register<LoadPlayerDataStep>(Lifetime.Transient);
             builder.Register<OpenMainMenuStep>(Lifetime.Transient);
         }
     }

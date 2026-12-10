@@ -43,6 +43,9 @@ namespace _Project.Develop.Runtime.Meta.Features.SelectLevelFeature
         {
             int index = number - 1;
 
+            if (_levelsProgressionService.HasLevel(index) == false)
+                return;
+            
             if (_levelsProgressionService.IsLevelUnlocked(index))
                 _sceneNavigation.OpenGameplay(index);
             else

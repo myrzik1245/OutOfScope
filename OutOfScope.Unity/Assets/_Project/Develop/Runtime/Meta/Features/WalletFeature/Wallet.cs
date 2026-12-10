@@ -10,12 +10,12 @@ namespace _Project.Develop.Runtime.Meta.Features.WalletFeature
         private List<WalletSlot> _slots = new();
         public IReadOnlyList<IReadOnlyWalletSlot> Slots => _slots;
 
-        public Wallet()
+        protected Wallet()
         {
             foreach (CurrencyType currencyType in Enum.GetValues(typeof(CurrencyType)))
                 _slots.Add(new WalletSlot(currencyType));
         }
-        
+
         public bool Enough(CurrencyType currencyType, int amount)
         {
             WalletSlot slot = GetSlot(currencyType);
@@ -41,6 +41,19 @@ namespace _Project.Develop.Runtime.Meta.Features.WalletFeature
             WalletSlot slot = GetSlot(currencyType);
 
             slot.Add(amount);
+        }
+
+        protected private void RestoreBalances(IReadOnlyDictionary<CurrencyType, int> balances)
+        {
+            foreach (WalletSlot slot in _slots)
+            {
+                int amount = balances.TryGetValue(slot.CurrencyType, out int savedAmount) ? savedAmount : 0;
+
+                if (amount < 0)
+                    throw new ArgumentOutOfRangeException(nameof(balances));
+
+                slot.RestoreAmount(amount);
+            }
         }
 
         private WalletSlot GetSlot(CurrencyType currencyType)

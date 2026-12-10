@@ -38,5 +38,13 @@ namespace _Project.Develop.Runtime.Meta.Features.WalletFeature.Slot
             
             _amount.Value += amount;
         }
+
+        internal void RestoreAmount(int amount)
+        {
+            if (amount < 0)
+                throw new ArgumentOutOfRangeException(nameof(amount));
+
+            _amount.Value = amount;
+        }
     }
 }

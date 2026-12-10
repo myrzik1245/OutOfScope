@@ -8,6 +8,7 @@ using _Project.Develop.Runtime.Gameplay.Features.ScoreFeature;
 using _Project.Develop.Runtime.Gameplay.Features.SpawnFeature;
 using _Project.Develop.Runtime.Infrastructure.Flow;
 using _Project.Develop.Runtime.Infrastructure.SceneTransitions;
+using _Project.Develop.Runtime.Meta.Features.WalletFeature;
 using VContainer;
 using VContainer.Unity;
 
@@ -19,6 +20,7 @@ namespace _Project.Develop.Runtime.App.Gameplay
         {
             builder.Register<ICharactersSpawner, CharactersSpawnerService>(Lifetime.Singleton);
             builder.Register<GameplayStatesFactory>(Lifetime.Singleton);
+            builder.Register<SessionWallet>(Lifetime.Singleton);
             builder.Register<GameplayStartupSteps>(Lifetime.Singleton);
             builder.Register<CreateGameplayHolesStep>(Lifetime.Transient);
             builder.Register<InitializeBoardStep>(Lifetime.Transient);

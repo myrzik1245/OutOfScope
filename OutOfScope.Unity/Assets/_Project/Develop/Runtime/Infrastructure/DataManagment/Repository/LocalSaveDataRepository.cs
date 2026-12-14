@@ -12,19 +12,21 @@ namespace _Project.Develop.Runtime.Infrastructure.DataManagment.Repository
 
         private string FolderPath => SavePaths.LocalFolderPath;
 
-        public async UniTask WriteAsync(string key, string data)
+        public UniTask WriteAsync(string key, string data)
         {
             Directory.CreateDirectory(FolderPath);
 
             string path = FullPathFor(key);
             string tempPath = WithExtension(path, TempFileExtension);
 
-            await File.WriteAllTextAsync(tempPath, data);
+            File.WriteAllText(tempPath, data);
 
             if (File.Exists(path))
                 File.Replace(tempPath, path, WithExtension(path, BackupFileExtension));
             else
                 File.Move(tempPath, path);
+
+            return UniTask.CompletedTask;
         }
 
         public async UniTask<string> ReadAsync(string key, CancellationToken cancellationToken)

@@ -30,7 +30,7 @@ namespace _Project.Develop.Runtime.Infrastructure.DataManagment.Serializer.Migra
             if (version < FirstVersion || version > currentVersion)
                 throw new IncompatibleSaveException($"Save {typeof(TData).Name} has version {version} this build supports {FirstVersion}-{currentVersion}");
             
-            for (int i = version - FirstVersion; i < version; i++)
+            for (int i = version - FirstVersion; i < chain.Count; i++)
                 chain[i].Migrate(data);
         }
 
